@@ -44,7 +44,10 @@ export default function ChatPage() {
   }, [messages]);
 
   const renderTextWithoutMarkers = (content: string) => {
-    return content.replace(/\[COMPONENT:(\w+)\]/g, '').trim();
+    return content.replace(/\[COMPONENT:(\w+)\]/g, (match, type) => {
+      // Return a placeholder or just space to avoid abrupt jumps
+      return "";
+    }).trim();
   };
 
   return (

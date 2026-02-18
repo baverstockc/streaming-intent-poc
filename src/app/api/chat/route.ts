@@ -14,10 +14,11 @@ export async function POST(req: Request) {
       };
 
       send("Thinking... I can help with that. ");
-      await new Promise(r => setTimeout(r, 1000));
+      await new Promise(r => setTimeout(r, 800));
 
       if (lastMessage.includes('symptom') || lastMessage.includes('feel')) {
         send("I've pulled up the record tool for you. ");
+        await new Promise(r => setTimeout(r, 400));
         send("[COMPONENT:SymptomLogger]");
         await new Promise(r => setTimeout(r, 1000));
         send(" Please log your symptoms so I can better assist.");
